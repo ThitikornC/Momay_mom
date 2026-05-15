@@ -1677,16 +1677,11 @@ initializeChart();
 
     await preloadInitialMonths();
 
-    const todayForRange = new Date();
-    const tomorrowForRange = new Date(todayForRange);
-    tomorrowForRange.setDate(tomorrowForRange.getDate() + 1);
-
     calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: "dayGridMonth",
       locale: "en",
       height: 'auto',
       headerToolbar: { left: "prev", center: "title", right: "next" },
-      validRange: { start: '2026-04-20', end: tomorrowForRange.toISOString().slice(0, 10) },
 
       // Custom content for events: always show bill on top and unit below
       eventOrder: 'extendedProps._order',
@@ -1720,8 +1715,8 @@ initializeChart();
         const month = fetchInfo.start.getMonth() + 1;
 
         const events = await fetchEvents(year, month);
-        // แสดงข้อมูลตั้งแต่ 20-04-2026 จนถึงวันปัจจุบัน
-        const startLimit = new Date(2026, 3, 20); // April 20, 2026
+        // แสดงข้อมูลตั้งแต่ 14-05-2026 จนถึงวันปัจจุบัน
+        const startLimit = new Date(2026, 4, 14); // May 14, 2026
         startLimit.setHours(0, 0, 0, 0);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
